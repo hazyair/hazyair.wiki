@@ -20,7 +20,7 @@ Create a Hazyair instance.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| configuration | <code>config</code> | array [ {parameter: ('dust'\|'temperature'\|'pressure'\|'humidity'), model: ..., persistent: (true\|false), options: {... } }, ...] |
+| configuration | <code>config</code> | <code>[ {parameter: ('dust'\|'temperature'\|'pressure'\|'humidity'), model: ..., persistent: (true\|false), options: {... } }, ...]</code> |
 
 <a name="Hazyair+start"></a>
 
