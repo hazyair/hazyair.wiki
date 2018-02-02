@@ -1,5 +1,0 @@
-* [Hazyair](Namespace_Hazyair "Hazyair")
-  * [constructor](Function_Hazyair_constructor "constructor")
-  * [close](Function_Hazyair_close "close")
-  * [listen](Function_Hazyair_listen "listen")
-  * [start](Function_Hazyair_start "start")
