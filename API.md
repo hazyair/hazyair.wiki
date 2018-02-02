@@ -1,98 +1,74 @@
-## Classes
-
-<dl>
-<dt><a href="#Hazyair">Hazyair</a></dt>
-<dd></dd>
-</dl>
-
-## Functions
-
-<dl>
-<dt><a href="#constructor">constructor(value)</a></dt>
-<dd><p>Description goes here...</p>
-</dd>
-<dt><a href="#start">start()</a></dt>
-<dd><p>Description goes here...</p>
-</dd>
-<dt><a href="#listen">listen({options}, {callback})</a></dt>
-<dd><p>Description goes here...</p>
-</dd>
-<dt><a href="#close">close({callback})</a> ⇒ <code>Promise</code></dt>
-<dd><p>Closes the http web server and access to the databases if required</p>
-</dd>
-</dl>
-
 <a name="Hazyair"></a>
 
-## Hazyair
+## Hazyair ⇐ <code>EventEmitter</code>
+Class implementing the interface to the Hazyair monitoring tool.
+
 **Kind**: global class  
+**Extends**: <code>EventEmitter</code>  
+
+* [Hazyair](#Hazyair) ⇐ <code>EventEmitter</code>
+    * [new Hazyair(configuration)](#new_Hazyair_new)
+    * [.start()](#Hazyair+start)
+    * [.listen(options, optional)](#Hazyair+listen) ⇒ <code>Promise</code>
+    * [.close(optinal)](#Hazyair+close) ⇒ <code>Promise</code>
+
 <a name="new_Hazyair_new"></a>
 
-### new Hazyair()
-This class implements interface to the Hazyair monitoring tool
+### new Hazyair(configuration)
+Create a Hazyair instance.
 
-<a name="constructor"></a>
-
-## constructor(value)
-Description goes here...
-
-**Kind**: global function  
-
-| Param | Type |
-| --- | --- |
-| value | <code>config</code> | 
-
-**Example**  
-```js
-{javascript}
-  Example code
-  goes here
-```
-<a name="start"></a>
-
-## start()
-Description goes here...
-
-**Kind**: global function  
-**Example**  
-```js
-{javascript}
-  Example code
-  goes here
-```
-<a name="listen"></a>
-
-## listen({options}, {callback})
-Description goes here...
-
-**Kind**: global function  
-
-| Param | Type |
-| --- | --- |
-| {options} | <code>Object</code> | 
-| {callback} | <code>Func</code> | 
-
-**Example**  
-```js
-{javascript}
-  Example code
-  goes here
-```
-<a name="close"></a>
-
-## close({callback}) ⇒ <code>Promise</code>
-Closes the http web server and access to the databases if required
-
-**Kind**: global function  
-**Returns**: <code>Promise</code> - value  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| {callback} | <code>Func</code> | optinal callback function executed when done |
+| configuration | <code>config</code> | array [ {parameter: ('dust'|'temperature'|'pressure'|'humidity'), model: ..., persistent: (true|false), options: {... } }, ...]. |
+
+<a name="Hazyair+start"></a>
+
+### hazyair.start()
+Start monitoring of the specified parameter(s).
+
+**Kind**: instance method of [<code>Hazyair</code>](#Hazyair)  
+**Emits**: <code>Hazyair#event:dust.</code>, <code>Hazyair#event:temperature.</code>, <code>Hazyair#event:pressure.</code>, <code>Hazyair#event:humidity.</code>  
+**Example**  
+```js
+hazyair.start()
+```
+<a name="Hazyair+listen"></a>
+
+### hazyair.listen(options, optional) ⇒ <code>Promise</code>
+Start http web service.
+
+**Kind**: instance method of [<code>Hazyair</code>](#Hazyair)  
+**Returns**: <code>Promise</code> - Promise objects.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| options | <code>Object</code> | passed to the [http server](https://nodejs.org/api/net.html#net_server_listen). |
+| optional | <code>function</code> | callback passed to the [http server](https://nodejs.org/api/net.html#net_server_listen). |
 
 **Example**  
 ```js
-{javascript}
-  Example code
-  goes here
+hazyair.listen({
+    port: 8081
+}).then(() => {
+    // web service started
+});
+```
+<a name="Hazyair+close"></a>
+
+### hazyair.close(optinal) ⇒ <code>Promise</code>
+Close http web server and access to the databases if required.
+
+**Kind**: instance method of [<code>Hazyair</code>](#Hazyair)  
+**Returns**: <code>Promise</code> - Promise object.  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| optinal | <code>function</code> | callback function executed when action is completed. |
+
+**Example**  
+```js
+hazyair.clase().then(() => {
+    // Hazyair closed
+});
 ```
