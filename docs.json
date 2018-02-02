@@ -1,0 +1,110 @@
+{
+  "type": "global",
+  "properties": [
+    {
+      "type": "class",
+      "name": "Hazyair",
+      "functions": [
+        {
+          "type": "function",
+          "visibility": "protected",
+          "parameters": [
+            {
+              "type": "parameter",
+              "optional": false,
+              "name": "config"
+            }
+          ],
+          "name": "constructor",
+          "examples": [
+            {
+              "type": "example",
+              "language": "javascript",
+              "example": "Example code
+goes here"
+            }
+          ]
+        },
+        {
+          "type": "function",
+          "visibility": "protected",
+          "parameters": [],
+          "name": "start",
+          "examples": [
+            {
+              "type": "example",
+              "language": "javascript",
+              "example": "Example code
+goes here"
+            }
+          ]
+        },
+        {
+          "type": "function",
+          "visibility": "protected",
+          "parameters": [
+            {
+              "type": "parameter",
+              "optional": false,
+              "name": "Object"
+            },
+            {
+              "type": "parameter",
+              "optional": false,
+              "name": "Func"
+            }
+          ],
+          "name": "listen",
+          "examples": [
+            {
+              "type": "example",
+              "language": "javascript",
+              "example": "Example code
+goes here"
+            }
+          ]
+        },
+        {
+          "type": "function",
+          "visibility": "protected",
+          "parameters": [
+            {
+              "type": "parameter",
+              "optional": false,
+              "name": "callback",
+              "types": [
+                {
+                  "type": "type",
+                  "name": "Func",
+                  "desc": "optinal callback function executed when done"
+                }
+              ],
+              "desc": "optinal callback function executed when done"
+            }
+          ],
+          "name": "close",
+          "returns": {
+            "type": "return",
+            "types": [
+              {
+                "type": "type",
+                "name": "Promise",
+                "desc": "value"
+              }
+            ]
+          },
+          "examples": [
+            {
+              "type": "example",
+              "language": "javascript",
+              "example": "Example code
+goes here"
+            }
+          ]
+        }
+      ],
+      "properties": [],
+      "visibility": "public"
+    }
+  ]
+}
