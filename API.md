@@ -23,6 +23,17 @@ Create a Hazyair instance.
 | --- | --- | --- |
 | config | <code>Object</code> | <code>[ { parameter: ('dust'\|'temperature'\|'pressure'\|'humidity'), model: ..., persistent: (true\|false), options: {... } }, ...]</code> |
 
+**Example**  
+```js
+let hazyair = new Hazyair([{
+    parameter: 'dust',
+    model: 'PMS7003',
+    persistent: true,
+    options: {
+        device: '/dev/serial0'
+    }
+}]);
+```
 <a name="Hazyair+thingspeak"></a>
 
 ### hazyair.thingspeak(config)
@@ -32,14 +43,14 @@ Send all sensors data to the [ThingSpeak™](https://thingspeak.com) service onc
 
 | Param | Type | Description |
 | --- | --- | --- |
-| config | <code>Object</code> | <code>{ 'api_key': ..., ('dust'\|'temperature'\|'pressure'\|'humidity'): ({..., 'field1'}\|('field1'\|...)) } }</code> |
+| config | <code>Object</code> | <code>{ api_key: ..., (dust\|temperature\|pressure\|humidity): ({..., 'field1'}\|('field1'\|...)) } }</code> |
 
 **Example**  
 ```js
 hazyair.thingspeak({
-    'api_key': ...,
-    'dust': {
-        'concentration_pm2.5_normal' : 'field1'
+    api_key: ...,
+    dust: {
+        concentration_pm10_normal : 'field1'
     }
 });
 ```
