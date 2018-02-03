@@ -48,7 +48,7 @@ Send all sensors data to the [ThingSpeak™](https://thingspeak.com) service onc
 **Example**  
 ```js
 hazyair.thingspeak({
-    api_key: ...,
+    api_key: 'XXXXXXXXXXXXXXXX',
     dust: {
         concentration_pm10_normal : 'field1'
     }
@@ -101,6 +101,6 @@ Close http web server and access to the databases if required.
 **Example**  
 ```js
 hazyair.close().then(() => {
-    // Hazyair closed
+    // hazyair closed
 });
 ```
