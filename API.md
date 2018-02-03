@@ -43,7 +43,7 @@ Send all sensors data to the [ThingSpeak™](https://thingspeak.com) service onc
 
 | Param | Type | Description |
 | --- | --- | --- |
-| config | <code>Object</code> | <code>{ api_key: ..., (dust\|temperature\|pressure\|humidity): ({..., 'field1'}\|('field1'\|...)) } }</code> |
+| config | <code>Object</code> | <code>{ api_key: ..., (dust\|temperature\|pressure\|humidity): ({...: 'field1', ...}\|('field1'\|...)) } }</code> |
 
 **Example**  
 ```js
