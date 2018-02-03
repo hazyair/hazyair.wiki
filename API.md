@@ -8,6 +8,7 @@ Class implementing the interface to the Hazyair monitoring tool.
 
 * [Hazyair](#Hazyair) ⇐ <code>EventEmitter</code>
     * [new Hazyair(configuration)](#new_Hazyair_new)
+    * [.thingspeak(configuration)](#Hazyair+thingspeak)
     * [.start()](#Hazyair+start)
     * [.listen(options, [callback])](#Hazyair+listen) ⇒ <code>Promise</code>
     * [.close([callback])](#Hazyair+close) ⇒ <code>Promise</code>
@@ -22,6 +23,21 @@ Create a Hazyair instance.
 | --- | --- | --- |
 | configuration | <code>config</code> | <code>[ {parameter: ('dust'\|'temperature'\|'pressure'\|'humidity'), model: ..., persistent: (true\|false), options: {... } }, ...]</code> |
 
+<a name="Hazyair+thingspeak"></a>
+
+### hazyair.thingspeak(configuration)
+Send all sensors data to the ThingSpeak™ service once they are available available.
+
+**Kind**: instance method of [<code>Hazyair</code>](#Hazyair)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| configuration | <code>config</code> | { 'api_key': ..., ('dust'\|'temperature'\|'pressure'\|'humidity'): ({..., 'field1'}\|('field1'\|...)) } } |
+
+**Example**  
+```js
+hazyair.thingspeak({ 'api_key': ..., 'dust': { 'concentration_pm2.5_normal' : 'field1' } })
+```
 <a name="Hazyair+start"></a>
 
 ### hazyair.start()
@@ -68,7 +84,7 @@ Close http web server and access to the databases if required.
 
 **Example**  
 ```js
-hazyair.clase().then(() => {
+hazyair.close().then(() => {
     // Hazyair closed
 });
 ```
