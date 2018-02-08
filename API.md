@@ -9,6 +9,7 @@ Class implementing the interface to the Hazyair monitoring tool.
 * [Hazyair](#Hazyair) ⇐ <code>EventEmitter</code>
     * [new Hazyair(config)](#new_Hazyair_new)
     * [.thingspeak(config)](#Hazyair+thingspeak)
+    * [.dweet(config)](#Hazyair+dweet)
     * [.start()](#Hazyair+start)
     * [.listen(options, [callback])](#Hazyair+listen) ⇒ <code>Promise</code>
     * [.close([callback])](#Hazyair+close) ⇒ <code>Promise</code>
@@ -43,14 +44,38 @@ Send all sensors data to the [ThingSpeak™](https://thingspeak.com) service onc
 
 | Param | Type | Description |
 | --- | --- | --- |
-| config | <code>Object</code> | <code>{ api_key: ..., (dust\|temperature\|pressure\|humidity): ({...: 'field1', ...}\|('field1'\|...)) } }</code> |
+| config | <code>Object</code> | <code>{ api_key: ..., parameters: { (dust\|temperature\|pressure\|humidity): ({...: 'field1', ...}\|('field1'\|...)) } } }</code> |
 
 **Example**  
 ```js
 hazyair.thingspeak({
     api_key: 'XXXXXXXXXXXXXXXX',
-    dust: {
-        concentration_pm10_normal : 'field1'
+    parameters: {
+        dust: {
+            concentration_pm10_normal: 'field1'
+        }
+    }
+});
+```
+<a name="Hazyair+dweet"></a>
+
+### hazyair.dweet(config)
+Send all sensors data to the [dweet.io](https://dweet.io) service once they are available.
+
+**Kind**: instance method of [<code>Hazyair</code>](#Hazyair)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| config | <code>Object</code> | <code>{ thing: ..., parameters: { (dust\|temperature\|pressure\|humidity): ({...: ..., ...}\|(...)) } } }</code> |
+
+**Example**  
+```js
+hazyair.dweet({
+    thing: 'XXXXXXXXXXXXXXXX',
+    parameters: {
+        dust: {
+            concentration_pm10_normal: 'PM10'
+        }
     }
 });
 ```
