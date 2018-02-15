@@ -66,7 +66,7 @@ Send all sensors data to the [dweet.io](https://dweet.io) service once they are 
 
 | Param | Type | Description |
 | --- | --- | --- |
-| config | <code>Object</code> | <code>{ thing: ..., parameters: { (dust\|temperature\|pressure\|humidity): ({...: ..., ...}\|(...)) } } }</code> |
+| config | <code>Object</code> | <code>{ thing: ..., (key: ...,) parameters: { (dust\|temperature\|pressure\|humidity): ({...: ..., ...}\|(...)) } } }</code> |
 
 **Example**  
 ```js
