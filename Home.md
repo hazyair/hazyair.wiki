@@ -1,1 +1,3 @@
-Welcome to the hazyair wiki!
+# Hardware Configuration Example
+
+![hazyair example](hazyair_bb.png)
